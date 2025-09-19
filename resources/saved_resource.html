@@ -898,9 +898,7 @@
                   <div class="col-12">
                     <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
                   </div>
-
                   <div class="col-12 text-center">
-                    <div class="loading">Loading</div>
                     <div class="status" id="status"></div>
                     <button type="submit" class="btn">Send Message</button>
                   </div>
@@ -919,7 +917,7 @@
                   const formData = {
                     name: form.name.value,
                     email: form.email.value,
-                    message: form.message.value
+                    message: form.message.value + " from " + form.email.value
                   };
 
                   try {
