@@ -881,19 +881,19 @@
                 <div class="row gy-4">
 
                   <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                    <input type="text" name="name" class="form-control" placeholder="Your Name" required>
                   </div>
 
                   <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                    <input type="email" class="form-control" name="email" placeholder="Your Email" required>
                   </div>
 
                   <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                    <input type="text" class="form-control" name="subject" placeholder="Subject" required>
                   </div>
 
                   <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
                   </div>
                   <div class="col-12 text-center">
                     <div class="status" id="status"></div>
@@ -907,14 +907,25 @@
                 const form = document.getElementById('contactForm');
                 const statusDiv = document.getElementById('status');
 
+                // Función para sanitizar entradas y prevenir XSS
+                function escapeHTML(str) {
+                  return str.replace(/[&<>"']/g, m => ({
+                    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+                  }[m]));
+                }
+
                 form.addEventListener('submit', async (e) => {
                   e.preventDefault();
                   statusDiv.textContent = 'Sending...';
 
+                  const name = escapeHTML(form.name.value.trim());
+                  const email = escapeHTML(form.email.value.trim());
+                  const message = escapeHTML(form.message.value.trim());
+
                   const formData = {
-                    name: form.name.value,
-                    email: form.email.value,
-                    message: form.message.value + " from " + form.email.value
+                    name: name,
+                    email: email,
+                    message: message + " from " + email
                   };
 
                   try {
