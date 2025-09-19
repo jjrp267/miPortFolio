@@ -880,7 +880,7 @@
               <h3>Get In Touch</h3>
               <p>I will get in touch with you soon.</p>
 
-              <form action="forms/contact.php" method="post" class="php-email-form">
+              <form id="contactForm" action="POST" class="php-email-form">
                 <div class="row gy-4">
 
                   <div class="col-md-6">
@@ -901,6 +901,7 @@
 
                   <div class="col-12 text-center">
                     <div class="loading">Loading</div>
+                    <div class="status" id="status"></div>
                     <div class="error-message"></div>
                     <div class="sent-message">Your message has been sent. Thank you!</div>
 
@@ -910,6 +911,41 @@
                 </div>
               </form>
 
+              <script>
+                const form = document.getElementById('contactForm');
+                const statusDiv = document.getElementById('status');
+
+                form.addEventListener('submit', async (e) => {
+                  e.preventDefault();
+                  statusDiv.textContent = 'Sending...';
+
+                  const formData = {
+                    name: form.name.value,
+                    email: form.email.value,
+                    message: form.message.value
+                  };
+                  console.log(formData);
+
+                  try {
+                    const res = await fetch('/api/sendEmail', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify(formData)
+                    });
+
+                    const result = await res.json();
+                    if (result.success) {
+                      statusDiv.textContent = 'Message sent successfully!';
+                      form.reset();
+                    } else {
+                      statusDiv.textContent = 'Error: ' + result.error;
+                    }
+                  } catch (err) {
+                    statusDiv.textContent = 'Error sending message';
+                    console.error(err);
+                  }
+                });
+              </script>
             </div>
           </div>
 
